@@ -413,3 +413,7 @@ aside[aria-label="Miles Mattina resume viewer"] h3 { font-family: var(--font-ant
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; }
 }
+
+@media (max-width: 640px) {
+  aside.resume-viewer--full[aria-label="Miles Mattina resume viewer"] { top: 8px; left: 8px; right: 8px; bottom: 8px; width: auto; }
+}

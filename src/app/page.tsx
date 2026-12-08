@@ -1129,7 +1129,7 @@ export default function Home() {
         <aside
           id="resume-viewer"
           aria-label="Miles Mattina resume viewer"
-          className={`fixed z-[80] flex flex-col border-4 border-[var(--avid-black)] bg-white shadow-[18px_18px_0_var(--avid-accent)] transition-all duration-500 ${
+          className={`resume-viewer ${resumeMode === "full" ? "resume-viewer--full" : ""} fixed z-[80] flex flex-col border-4 border-[var(--avid-black)] bg-white shadow-[18px_18px_0_var(--avid-accent)] transition-all duration-500 ${
             resumeMode === "full"
               ? "inset-3 sm:inset-5"
               : "bottom-4 right-4 top-20 w-[calc(100vw-2rem)] lg:w-[52vw]"
