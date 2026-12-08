@@ -381,6 +381,7 @@ function ResumePouch({ isResumeActive, isPrompting, openResume, resumeMode, onMo
           <span className="pouch-document__lines" />
         </span>
         <span className="pouch-front">
+          <span className="pouch-zip-track pouch-zip-track--front" />
           <span className="pouch-stitch" />
           <span className="pouch-label">
             <Image src="/avid-logo.svg" width={133} height={46} alt="" unoptimized className="pouch-logo" />
@@ -393,7 +394,6 @@ function ResumePouch({ isResumeActive, isPrompting, openResume, resumeMode, onMo
           <span className="pouch-seam-caption">MADE TO MAKE AN IMPRESSION.</span>
         </span>
         <span className="pouch-zip-track pouch-zip-track--back" />
-        <span className="pouch-zip-track pouch-zip-track--front" />
         <span className="pouch-slider"><span className="pouch-pull" /></span>
       </span>
       <span className="resume-pouch__cta">{isResumeActive ? "The sample, opened" : "Unzip my resume ↗"}</span>
@@ -489,6 +489,7 @@ export default function Home() {
   const cardSlideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const topSectionRef = useRef<HTMLElement | null>(null);
   const canPromptButtonRef = useRef<HTMLButtonElement | null>(null);
+  const previousResumeMode = useRef<ResumeMode>("closed");
   const currentCard = whyCards[cardIndex];
   const isFinalCard = cardIndex === whyCards.length - 1;
   const isSincereCard = currentCard.tone === "sincere";
@@ -497,6 +498,16 @@ export default function Home() {
   const isResumeVisible = resumeMode === "open" || resumeMode === "full";
   const isResumeActive =
     resumeMode !== "closed" && resumeMode !== "closing";
+
+  useEffect(() => {
+    if ((resumeMode === "open" || resumeMode === "full") && previousResumeMode.current !== "open" && previousResumeMode.current !== "full") {
+      document.querySelector<HTMLAnchorElement>(".resume-download")?.focus({ preventScroll: true });
+    }
+    if (resumeMode === "closed" && previousResumeMode.current === "closing") {
+      document.querySelector<HTMLButtonElement>(".resume-pouch")?.focus({ preventScroll: true });
+    }
+    previousResumeMode.current = resumeMode;
+  }, [resumeMode]);
 
   useEffect(() => {
     if (resumeMode !== "opening" && resumeMode !== "closing") return;

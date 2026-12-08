@@ -368,7 +368,7 @@ aside[aria-label="Miles Mattina resume viewer"] h3 { font-family: var(--font-ant
 .pouch-barcode { display: block; height: 14px; width: 100%; margin-top: 9px; background: repeating-linear-gradient(90deg,#111 0 1px,transparent 1px 3px,#111 3px 5px,transparent 5px 6px,#111 6px 7px,transparent 7px 10px,#111 10px 13px,transparent 13px 16px); }
 .pouch-seam-caption { position: absolute; bottom: 22px; left: 0; width: 100%; font-size: 7px; letter-spacing: .22em; color: #c4c4c4; }
 .pouch-zip-track { position: absolute; z-index: 4; left: 14px; right: 14px; top: 25px; height: 7px; border-block: 1px solid #111; background: repeating-linear-gradient(90deg,#929596 0 2px,#282a2b 2px 5px); box-shadow: 0 2px 2px #000; }
-.pouch-zip-track--front { top: 31px; }
+.pouch-zip-track--front { top: -3px; }
 .pouch-slider { position: absolute; z-index: 5; top: 23px; left: calc(100% - 37px); width: 22px; height: 18px; background: linear-gradient(90deg,#6b6e70,#e2e3e3 45%,#787b7d); border: 1px solid #121212; border-radius: 4px; box-shadow: 1px 2px 3px #0009; }
 .pouch-pull { position: absolute; width: 15px; height: 40px; top: 7px; left: 4px; border: 4px solid #b6b9ba; border-top-width: 9px; border-bottom-width: 6px; background: #171818; border-radius: 5px; transform: rotate(-12deg); transform-origin: top; box-shadow: 1px 2px 3px #0008; }
 .pouch-document { position: absolute; z-index: 2; top: 48px; left: 38px; right: 38px; height: 295px; padding: 24px; background: #fafaf8; color: #111; text-align: left; border: 1px solid #ccc; box-shadow: 0 3px 8px #0008; }
@@ -380,20 +380,16 @@ aside[aria-label="Miles Mattina resume viewer"] h3 { font-family: var(--font-ant
 .resume-pouch:hover .pouch-pull { transform: rotate(8deg); }
 .resume-pouch--opening .pouch-slider { animation: zip-open 1400ms ease-in-out both; }
 .resume-pouch--opening .pouch-front { animation: pouch-unfold 1400ms ease-in-out both; }
-.resume-pouch--opening .pouch-zip-track--front { animation: zip-separate 1400ms ease-in-out both; }
 .resume-pouch--opening .pouch-document { animation: document-rise 1400ms ease-in-out both; }
 .resume-pouch:is(.resume-pouch--open,.resume-pouch--full,.resume-pouch--minimized) .pouch-slider { left: 14px; }
 .resume-pouch:is(.resume-pouch--open,.resume-pouch--full,.resume-pouch--minimized) .pouch-front { transform: rotateX(-68deg); }
-.resume-pouch:is(.resume-pouch--open,.resume-pouch--full,.resume-pouch--minimized) .pouch-zip-track--front { transform: translateY(17px) rotate(2deg); }
 .resume-pouch:is(.resume-pouch--open,.resume-pouch--full,.resume-pouch--minimized) .pouch-document { transform: translateY(-100px) rotate(-5deg); }
 .resume-pouch--closing .pouch-slider { animation: zip-open 1400ms ease-in-out both reverse; }
 .resume-pouch--closing .pouch-front { animation: pouch-unfold 1400ms ease-in-out both reverse; }
-.resume-pouch--closing .pouch-zip-track--front { animation: zip-separate 1400ms ease-in-out both reverse; }
 .resume-pouch--closing .pouch-document { animation: document-rise 1400ms ease-in-out both reverse; }
 .resume-pouch--prompt { animation: pouch-nudge 520ms ease; }
 @keyframes zip-open { 0% { left: calc(100% - 37px); } 40%,100% { left: 14px; } }
 @keyframes pouch-unfold { 0%,40% { transform: rotateX(0); } 75%,100% { transform: rotateX(-68deg); } }
-@keyframes zip-separate { 0%,40% { transform: none; } 75%,100% { transform: translateY(17px) rotate(2deg); } }
 @keyframes document-rise { 0%,70% { transform: none; } 100% { transform: translateY(-100px) rotate(-5deg); } }
 @keyframes pouch-nudge { 0%,100% { transform: translate(-50%,-50%) rotate(5deg); } 35% { transform: translate(-50%,-50%) rotate(1deg); } 70% { transform: translate(-50%,-50%) rotate(8deg); } }
 @media (max-width:640px) {
